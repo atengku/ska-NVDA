@@ -645,7 +645,8 @@ function buildServerError(err: unknown): { status: number; message: string } {
   return { status: 500, message: msg || 'Audio generation failed.' };
 }
 
-async function startServer(): Promise<void> {
+/* Builds the Express app with the audio API routes only. Used by the local server below and by the Vercel function in api/index.ts. */
+export function createApiApp() {
   const app = express();
   app.use(express.json({ limit: '1mb' }));
 
@@ -915,6 +916,12 @@ async function startServer(): Promise<void> {
     }
   });
 
+  return app;
+}
+
+async function startServer(): Promise<void> {
+  const app = createApiApp();
+
   if (isProd) {
     const distDir = resolve(rootDir, 'dist');
     app.use(express.static(distDir));
@@ -945,7 +952,10 @@ async function startServer(): Promise<void> {
   });
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start server:', err);
-  process.exit(1);
-});
+/* On Vercel the static build is served by the platform and the API runs as a function, so no listener is started. */
+if (!process.env.VERCEL) {
+  startServer().catch((err) => {
+    console.error('Failed to start server:', err);
+    process.exit(1);
+  });
+}

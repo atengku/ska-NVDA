@@ -1,0 +1,360 @@
+{
+  "title": "NVIDIA vs the Field: source register",
+  "publisher": "Seeking Alpha Advisors, Research",
+  "compiled": "2026-11-13 to 2026-12-12",
+  "note": "Each entry is a page opened during research. 'retrieved' is when it was opened, in UTC.",
+  "sources": [
+    {
+      "n": 1,
+      "label": "Silicon Analysts, AI chip cost bridge",
+      "url": "https://siliconanalysts.com/tools/cost-bridge",
+      "published": "Oct 2026; page dates inconsistent",
+      "type": "Modelled estimates, plus or minus 15% to 20%",
+      "retrieved": "2026-11-13 05:50 to 06:15 UTC"
+    },
+    {
+      "n": 2,
+      "label": "IntuitionLabs, Nvidia GPU pricing guide",
+      "url": "https://intuitionlabs.ai/articles/nvidia-ai-gpu-pricing-guide",
+      "published": "Updated Oct 2026",
+      "type": "Aggregator of reseller and analyst prices",
+      "retrieved": "2026-11-13 05:50 to 06:15 UTC"
+    },
+    {
+      "n": 3,
+      "label": "The Next Web relaying Reuters, $35bn of RTX Pro orders",
+      "url": "https://thenextweb.com/news/nvidia-rtx-pro-5500-china-orders-bytedance-alibaba-tencent",
+      "published": "Oct 2026",
+      "type": "Secondary, relays Reuters",
+      "retrieved": "2026-11-13 05:20 to 05:46 UTC"
+    },
+    {
+      "n": 4,
+      "label": "Reuters via Investing.com, China's AI chipmakers raise prices",
+      "url": "https://www.investing.com/news/stock-market-news/exclusivechinas-ai-chipmakers-raise-prices-as-highbandwidth-memory-shortage-bites-4894950",
+      "published": "10 Sep 2026",
+      "type": "News, three anonymous sources",
+      "retrieved": "2026-11-13 05:50 to 06:15 UTC"
+    },
+    {
+      "n": 5,
+      "label": "StockAnalysis, NVDA",
+      "url": "https://stockanalysis.com/stocks/nvda/",
+      "published": "Snapshot 12 Nov 2026, 10:18 EST",
+      "type": "Market data aggregator",
+      "retrieved": "2026-11-13 06:20 to 06:33 UTC"
+    },
+    {
+      "n": 6,
+      "label": "StockAnalysis, AMD",
+      "url": "https://stockanalysis.com/stocks/amd/",
+      "published": "Snapshot 9 Nov 2026 close",
+      "type": "Market data aggregator",
+      "retrieved": "2026-11-13 06:20 to 06:33 UTC"
+    },
+    {
+      "n": 7,
+      "label": "StockAnalysis, AVGO",
+      "url": "https://stockanalysis.com/stocks/avgo/",
+      "published": "Snapshot 6 Nov 2026 close",
+      "type": "Market data aggregator",
+      "retrieved": "2026-11-13 06:20 to 06:33 UTC"
+    },
+    {
+      "n": 8,
+      "label": "StockAnalysis, INTC",
+      "url": "https://stockanalysis.com/stocks/intc/",
+      "published": "Snapshot 6 Nov 2026 close",
+      "type": "Market data aggregator",
+      "retrieved": "2026-11-13 06:20 to 06:33 UTC"
+    },
+    {
+      "n": 9,
+      "label": "StockAnalysis, MU",
+      "url": "https://stockanalysis.com/stocks/mu/",
+      "published": "Snapshot 10 Nov 2026 close",
+      "type": "Market data aggregator",
+      "retrieved": "2026-11-13 06:20 to 06:33 UTC"
+    },
+    {
+      "n": 10,
+      "label": "StockAnalysis, TSM",
+      "url": "https://stockanalysis.com/stocks/tsm/",
+      "published": "Snapshot 6 Nov 2026 close",
+      "type": "Market data aggregator",
+      "retrieved": "2026-11-13 06:20 to 06:33 UTC"
+    },
+    {
+      "n": 11,
+      "label": "Epoch AI, Will Huawei catch up to Nvidia by 2030?",
+      "url": "https://epoch.ai/publications/huaweis-roadmap-to-2031",
+      "published": "4 Sep 2026, updated 24 Sep",
+      "type": "Independent research, modelled",
+      "retrieved": "2026-11-13 05:20 to 05:46 UTC"
+    },
+    {
+      "n": 12,
+      "label": "NVIDIA, Q2 FY27 results release",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027",
+      "published": "Aug 2026",
+      "type": "Primary, company",
+      "retrieved": "2026-11-13 05:20 to 05:46 UTC"
+    },
+    {
+      "n": 13,
+      "label": "Forbes, Karl Freund on Vera Rubin",
+      "url": "https://www.forbes.com/sites/karlfreund/2026/01/07/nvidia-leapfrogs-google-and-amd-with-vera-rubin/",
+      "published": "7 Jan 2026",
+      "type": "Analyst commentary",
+      "retrieved": "2026-11-13 05:20 to 05:46 UTC"
+    },
+    {
+      "n": 14,
+      "label": "Tech Insider, AMD Advancing AI 2026",
+      "url": "https://tech-insider.org/amd-advancing-ai-2026/",
+      "published": "23 Jul 2026, updated 5 Nov",
+      "type": "Aggregator, weak",
+      "retrieved": "2026-11-13 05:20 to 05:46 UTC"
+    },
+    {
+      "n": 15,
+      "label": "PC Gamer, Huang: China is nanoseconds behind",
+      "url": "https://www.pcgamer.com/hardware/jensen-huang-says-the-us-needs-to-go-compete-on-ai-chips-against-china-because-theyre-nanoseconds-behind-us",
+      "published": "29 Sep 2025",
+      "type": "Trade press, quotes",
+      "retrieved": "2026-11-13 05:20 to 05:46 UTC"
+    },
+    {
+      "n": 16,
+      "label": "The Next Web, Google Ironwood TPU",
+      "url": "https://thenextweb.com/news/google-ironwood-tpu-inference-cloud-next",
+      "published": "Apr 2026",
+      "type": "Trade press, vendor specifications",
+      "retrieved": "2026-11-13 05:20 to 05:46 UTC"
+    },
+    {
+      "n": 17,
+      "label": "Tom's Hardware, the custom AI ASIC state of play",
+      "url": "https://www.tomshardware.com/tech-industry/semiconductors/custom-ai-asics-examined-from-broadcom-to-mtia",
+      "published": "21 May 2026",
+      "type": "Trade press, vendor specifications",
+      "retrieved": "2026-11-13 05:20 to 05:46 UTC"
+    },
+    {
+      "n": 18,
+      "label": "Motley Fool, AMD Q3 2026 call transcript",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/11/04/amd-amd-q3-2026-earnings-call-transcript/",
+      "published": "4 Nov 2026",
+      "type": "Transcript",
+      "retrieved": "2026-11-13 05:50 to 06:15 UTC"
+    },
+    {
+      "n": 19,
+      "label": "Kopi Notes Asia, Broadcom fiscal Q3 2026",
+      "url": "https://thekopinotesasia.substack.com/p/broadcom-q3-2026-ai-revenue",
+      "published": "Sep 2026",
+      "type": "Newsletter; company release not opened",
+      "retrieved": "2026-11-13 05:50 to 06:15 UTC"
+    },
+    {
+      "n": 20,
+      "label": "Jon Peddie Research, Intel Q3 2026 results",
+      "url": "https://www.jonpeddie.com/news/intels-q326-financial-results/",
+      "published": "30 Oct 2026",
+      "type": "Analyst summary; company release not opened",
+      "retrieved": "2026-11-13 05:50 to 06:15 UTC"
+    },
+    {
+      "n": 21,
+      "label": "The Register, Huawei CloudMatrix against Nvidia's rack",
+      "url": "https://www.theregister.com/2025/07/29/huawei_rackscale_boogeyman/",
+      "published": "29 Jul 2025",
+      "type": "Trade press analysis",
+      "retrieved": "2026-11-13 05:20 to 05:46 UTC"
+    },
+    {
+      "n": 22,
+      "label": "Growth Dragons, citing IDC unit shares",
+      "url": "https://growthdragons.substack.com/p/growth-dragons-weekly-huaweis-china",
+      "published": "17 Oct 2026",
+      "type": "Newsletter relaying IDC; original not opened",
+      "retrieved": "2026-11-13 05:20 to 05:46 UTC"
+    },
+    {
+      "n": 23,
+      "label": "Caixin, China's AI chipmakers, first half 2026",
+      "url": "https://www.caixinglobal.com/2026-08-28/chart-of-the-day-chinas-ai-chipmakers-are-turning-self-reliance-into-sales-102479387.html",
+      "published": "28 Aug 2026",
+      "type": "News, from company filings",
+      "retrieved": "2026-11-13 05:20 to 05:46 UTC"
+    },
+    {
+      "n": 24,
+      "label": "Reuters via Yahoo, China's tech giants move AI training overseas",
+      "url": "https://finance.yahoo.com/news/chinas-tech-giants-move-ai-052307498.html",
+      "published": "27 Nov 2025",
+      "type": "News relaying FT, anonymous sources",
+      "retrieved": "2026-11-13 05:20 to 05:46 UTC"
+    },
+    {
+      "n": 25,
+      "label": "Reuters via MarketScreener, Moonshot's Nvidia cluster",
+      "url": "https://www.marketscreener.com/news/moonshot-has-nvidia-chip-cluster-from-alibaba-computing-deal-bloomberg-news-reports-ce7f50d8d988f020",
+      "published": "31 Jul 2026",
+      "type": "News relaying Bloomberg, unconfirmed",
+      "retrieved": "2026-11-13 05:20 to 05:46 UTC"
+    },
+    {
+      "n": 26,
+      "label": "Epoch AI, Diversion and resale: estimating compute smuggling to China",
+      "url": "https://epoch.ai/publications/chip-smuggling",
+      "published": "29 Apr 2026",
+      "type": "Independent research, modelled",
+      "retrieved": "2026-11-13 05:20 to 05:46 UTC"
+    },
+    {
+      "n": 27,
+      "label": "Unemployment Labs, checkpoint study of Chinese model weights",
+      "url": "https://unemploymentlabs.com/checkpoint-forensics",
+      "published": "12 Nov 2026",
+      "type": "Independent technical report, unreplicated",
+      "retrieved": "2026-11-13 05:20 to 05:46 UTC"
+    },
+    {
+      "n": 28,
+      "label": "Wccftech, DeepSeek V5 on Huawei Ascend",
+      "url": "https://wccftech.com/china-going-for-domestic-full-stack-ai-dominance-deepseek-will-train-its-upcoming-v5-model-from-scratch-on-huaweis-ascend-950dt-based-atlas-superpods/",
+      "published": "3 Nov 2026",
+      "type": "Trade press citing social media posts, weak",
+      "retrieved": "2026-11-13 05:20 to 05:46 UTC"
+    },
+    {
+      "n": 29,
+      "label": "Fortune, how Megaspeed built its network",
+      "url": "https://fortune.com/2026/11/11/megaspeed-nvidia-chips-china-singapore-malaysia/",
+      "published": "11 Nov 2026",
+      "type": "News relaying NYT, The Information, FT, Reuters",
+      "retrieved": "2026-11-13 06:20 to 06:33 UTC"
+    },
+    {
+      "n": 30,
+      "label": "24/7 Wall St via Yahoo, the $7.5 billion claim",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-chinese-spy-story-getting-171022006.html",
+      "published": "10 Nov 2026",
+      "type": "Investor commentary relaying The Information",
+      "retrieved": "2026-11-13 06:20 to 06:33 UTC"
+    },
+    {
+      "n": 31,
+      "label": "Fortune, the 11 days that brought Jensen Huang back to Nvidia",
+      "url": "https://fortune.com/2026/11/23/the-11-days-that-brought-jensen-huang-back-to-nvidia/",
+      "published": "23 Nov 2026",
+      "type": "News",
+      "retrieved": "2026-11-28 UTC (time not recorded)"
+    },
+    {
+      "n": 32,
+      "label": "The Next Web relaying Reuters, H200 chips pile up in Hong Kong",
+      "url": "https://thenextweb.com/news/nvidia-h200-chips-hong-kong-china-import-approval",
+      "published": "6 Nov 2026",
+      "type": "Secondary, relays Reuters",
+      "retrieved": "2026-11-13 05:20 to 05:46 UTC"
+    },
+    {
+      "n": 33,
+      "label": "TrendForce, AMD's MI308 sales to China",
+      "url": "https://www.trendforce.com/news/2026/02/04/news-amd-1q-sales-to-slip-despite-100m-mi308-china-boost-next-gen-ai-chips-set-for-2h-ramp/",
+      "published": "4 Feb 2026",
+      "type": "Industry research news",
+      "retrieved": "2026-11-13 05:50 to 06:15 UTC"
+    },
+    {
+      "n": 34,
+      "label": "Crypto Briefing, AMD's China revenue share",
+      "url": "https://cryptobriefing.com/amd-china-revenue-export-restrictions/",
+      "published": "Undated",
+      "type": "Secondary, weak",
+      "retrieved": "2026-11-13 05:50 to 06:15 UTC"
+    },
+    {
+      "n": 35,
+      "label": "TIKR, Intel's chief executive on Chinese models",
+      "url": "https://www.tikr.com/blog/intel-ceo-calls-chinese-ai-models-good-enough-heres-what-it-means-for-intel-stock",
+      "published": "Oct 2026",
+      "type": "Investor blog relaying Reuters",
+      "retrieved": "2026-11-13 05:50 to 06:15 UTC"
+    },
+    {
+      "n": 36,
+      "label": "Investing.com, China reviews its Broadcom dependency",
+      "url": "https://www.investing.com/news/stock-market-news/china-reviews-broadcomdata-centre-dependency-what-are-the-implications-93CH-4912111",
+      "published": "23 Sep 2026",
+      "type": "News relaying FT",
+      "retrieved": "2026-11-13 05:50 to 06:15 UTC"
+    },
+    {
+      "n": 37,
+      "label": "Seoul Economic Daily, HBM prices to more than double",
+      "url": "https://en.sedaily.com/finance/2026/10/01/hbm-prices-to-more-than-double-next-year-as-shortage",
+      "published": "1 Oct 2026",
+      "type": "News citing TrendForce; machine translated",
+      "retrieved": "2026-11-13 05:50 to 06:15 UTC"
+    },
+    {
+      "n": 38,
+      "label": "NVIDIA, CEO transition release",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition",
+      "published": "12 Nov 2026",
+      "type": "Primary, company",
+      "retrieved": "2026-11-13 06:20 to 06:33 UTC"
+    },
+    {
+      "n": 39,
+      "label": "Fortune, Huang resigns, Kress named interim chief executive",
+      "url": "https://fortune.com/2026/11/11/nvidia-oust-jensen-huang-spy-affairs/",
+      "published": "Dated 11 Nov 2026, describes the 12 Nov resignation",
+      "type": "News",
+      "retrieved": "2026-11-13 06:20 to 06:33 UTC"
+    },
+    {
+      "n": 40,
+      "label": "TechCrunch, Nvidia reverses course and brings Jensen Huang back",
+      "url": "https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo/",
+      "published": "23 Nov 2026",
+      "type": "News",
+      "retrieved": "2026-11-28 UTC (time not recorded)"
+    },
+    {
+      "n": 41,
+      "label": "South China Morning Post, Nvidia denies China joint venture report",
+      "url": "https://www.scmp.com/tech/tech-war/article/3308377/nvidia-denies-china-joint-venture-report-after-ceos-whirlwind-visit-beijing-shanghai",
+      "published": "29 Apr 2025",
+      "type": "News, company denial quoted",
+      "retrieved": "2026-11-13 06:20 to 06:33 UTC"
+    },
+    {
+      "n": 42,
+      "label": "Wccftech relaying FT, Nvidia's Shanghai research facility",
+      "url": "https://wccftech.com/nvidia-plans-to-develop-a-new-rd-facility-in-shanghai/",
+      "published": "16 May 2025",
+      "type": "Trade press relaying FT",
+      "retrieved": "2026-11-13 06:20 to 06:33 UTC"
+    },
+    {
+      "n": 43,
+      "label": "TechStartups citing Reuters, Nvidia's WeRide stake",
+      "url": "https://techstartups.com/2025/02/14/nvidia-invests-in-chinas-driverless-startup-weride-cuts-arm-stake-and-exits-serve-robotics-soundhound-ai-in-major-portfolio-shift/",
+      "published": "14 Feb 2025",
+      "type": "Secondary, citing a 13F filing",
+      "retrieved": "2026-11-13 06:20 to 06:33 UTC"
+    },
+    {
+      "n": 44,
+      "label": "SCMP via Yahoo, Alibaba integrates Nvidia's robotics tools",
+      "url": "https://finance.yahoo.com/news/alibaba-integrates-nvidias-ai-robotics-093000686.html",
+      "published": "24 Sep 2025",
+      "type": "News",
+      "retrieved": "2026-11-13 06:20 to 06:33 UTC"
+    }
+  ]
+}
