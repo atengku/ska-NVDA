@@ -4,10 +4,11 @@ NVIDIA investments, exposure and the field. Published by Seeking Alpha Advisors,
 
 ## What is here
 
-- `index.html`: the whole report. Sections 1 to 13 are the SEC Form 13F exposure study. Section 14, "NVIDIA vs the Field", is the Seeking Alpha Advisors research note on chips, China and the leadership change.
+- `index.html`: the whole report. Sections 1 to 13 are the SEC Form 13F exposure study. Section 14, "NVIDIA vs the Illusion of Demand", is the Seeking Alpha Advisors research note on chips, China and the leadership change.
 - `src/`: the interactive charts, audio studio and reader telemetry.
 - `server.ts`: local server and the audio API routes. `api/index.ts` exposes the same routes as a Vercel function.
 - `public/research/nvidia-vs-the-field-sources.json`: the source register for section 14, with the time each page was opened in UTC.
+- `public/research/nvidia-capital-graph.cypher` and `nvidia-capital-graph-audits.cypher`: the capital graph behind section 12 as Neo4j Cypher, with its audit queries. Load the first, then run the second.
 
 ## Deployment (Vercel)
 
@@ -19,7 +20,10 @@ Vercel builds the site with `vite build` and serves `dist/`. Pushing to `main` d
 | --- | --- | --- |
 | `GEMINI_API_KEY` (Vercel environment variable) | Podcast and narration audio at `/api/audio/*` | The page loads; audio buttons return an error |
 | Firebase project in `firebase-applet-config.json` | Reader telemetry and comments (Google sign-in) | The page loads; the telemetry drawer does not work |
-| Supabase table `research_room_leads` | Recording the name and email entered at the reader gate | Readers are still let in; the entry is not recorded |
+| Supabase table `agentic_briefs_leads` (slug `ska-nvda`) | Recording the name, email and firm entered at the reader gate | Readers are let in on the second try; the unlock event below still carries their name and email |
+| Supabase table `research_reader_events` | Reader telemetry: gate views, unlocks, section views and dwell time, audio plays, source clicks | The page works; reading activity is not recorded |
+| Supabase table `agentic_briefs_opens` | Funnel stages (gate_view, unlocked, return_view) alongside the other research sites | The funnel count is missed |
+| `public/audio/behind-the-wall.mp3` | The one minute audio brief on the gate (ElevenLabs, voice "Luke") | The play button reports that the brief is unavailable |
 | Google Fonts | Plus Jakarta Sans and IBM Plex Mono | System fonts are used |
 | Source pages linked in section 14 | Proof for each figure | The sentence keeps its wording but loses its proof |
 

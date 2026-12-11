@@ -1,5 +1,5 @@
 {
-  "title": "NVIDIA vs the Field: source register",
+  "title": "NVIDIA vs the Illusion of Demand: source register",
   "publisher": "Seeking Alpha Advisors, Research",
   "compiled": "2026-11-13 to 2026-12-12",
   "note": "Each entry is a page opened during research. 'retrieved' is when it was opened, in UTC.",
@@ -355,6 +355,22 @@
       "published": "24 Sep 2025",
       "type": "News",
       "retrieved": "2026-11-13 06:20 to 06:33 UTC"
+    },
+    {
+      "n": 45,
+      "label": "Seeking Alpha Advisors research session on Gemini, Nvidia Investment Exposure",
+      "url": "https://share.gemini.google/0E8uXU1oRPnW",
+      "published": "12 Nov to 11 Dec 2026",
+      "type": "Own research session, AI-assisted; figures not re-checked against filings in this section",
+      "retrieved": "2026-12-11 23:33 UTC"
+    },
+    {
+      "n": 46,
+      "label": "NVIDIA capital graph, Neo4j Cypher script",
+      "url": "./nvidia-capital-graph.cypher",
+      "published": "Extracted 2026-12-11",
+      "type": "Graph data extracted from the session above; one syntax fix applied",
+      "retrieved": "2026-12-11 23:34 UTC"
     }
   ]
 }
