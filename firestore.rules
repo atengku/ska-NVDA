@@ -1,0 +1,259 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Pillar 3: Reusable hardened primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'azan.tengku@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidSectionId(secId) {
+      return secId is string && secId.size() >= 3 && secId.size() <= 4 &&
+        secId in ['s01', 's01b', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 's09', 's10'];
+    }
+
+    function isValidDwellVal(dwellMap, key) {
+      return !(key in dwellMap) || (dwellMap[key] is number && dwellMap[key] >= 0 && dwellMap[key] <= 86400);
+    }
+
+    function isValidSectionDwellMap(dwellMap) {
+      return dwellMap is map
+        && dwellMap.keys().size() <= 12
+        && dwellMap.keys().hasOnly(['s01', 's01b', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 's09', 's10'])
+        && isValidDwellVal(dwellMap, 's01')
+        && isValidDwellVal(dwellMap, 's01b')
+        && isValidDwellVal(dwellMap, 's02')
+        && isValidDwellVal(dwellMap, 's03')
+        && isValidDwellVal(dwellMap, 's04')
+        && isValidDwellVal(dwellMap, 's05')
+        && isValidDwellVal(dwellMap, 's06')
+        && isValidDwellVal(dwellMap, 's07')
+        && isValidDwellVal(dwellMap, 's08')
+        && isValidDwellVal(dwellMap, 's09')
+        && isValidDwellVal(dwellMap, 's10');
+    }
+
+    // Pillar 2: Validation Blueprints (called on both create and update)
+    function isValidReaderContact(data) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.email == request.auth.token.email
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidReaderSession(data) {
+      return data.keys().hasAll([
+          'sessionId', 'uid', 'readerName', 'shareTag', 'activeSectionId',
+          'activeSectionTitle', 'sectionDwell', 'totalDwellSec', 'interactionsCount',
+          'lastAction', 'isActive', 'startedAt', 'lastSeenAt'
+        ])
+        && data.keys().hasOnly([
+          'sessionId', 'uid', 'readerName', 'shareTag', 'activeSectionId',
+          'activeSectionTitle', 'sectionDwell', 'totalDwellSec', 'interactionsCount',
+          'lastAction', 'isActive', 'startedAt', 'lastSeenAt'
+        ])
+        && isValidId(data.sessionId)
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.readerName is string && data.readerName.size() >= 1 && data.readerName.size() <= 80
+        && data.shareTag is string && data.shareTag.size() <= 48 && data.shareTag.matches('^[a-zA-Z0-9_\\- ]*$')
+        && isValidSectionId(data.activeSectionId)
+        && data.activeSectionTitle is string && data.activeSectionTitle.size() >= 1 && data.activeSectionTitle.size() <= 80
+        && isValidSectionDwellMap(data.sectionDwell)
+        && data.totalDwellSec is number && data.totalDwellSec >= 0 && data.totalDwellSec <= 86400
+        && data.interactionsCount is number && data.interactionsCount >= 0 && data.interactionsCount <= 10000
+        && data.lastAction is string && data.lastAction.size() >= 1 && data.lastAction.size() <= 120
+        && data.isActive is bool
+        && data.startedAt is timestamp
+        && data.lastSeenAt is timestamp;
+    }
+
+    function isValidReaderEvent(data) {
+      return data.keys().hasAll([
+          'eventId', 'uid', 'sessionId', 'readerName', 'shareTag',
+          'sectionId', 'eventType', 'detail', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'eventId', 'uid', 'sessionId', 'readerName', 'shareTag',
+          'sectionId', 'eventType', 'detail', 'createdAt'
+        ])
+        && isValidId(data.eventId)
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && isValidId(data.sessionId)
+        && data.readerName is string && data.readerName.size() >= 1 && data.readerName.size() <= 80
+        && data.shareTag is string && data.shareTag.size() <= 48 && data.shareTag.matches('^[a-zA-Z0-9_\\- ]*$')
+        && isValidSectionId(data.sectionId)
+        && data.eventType is string && data.eventType.size() >= 1 && data.eventType.size() <= 32
+        && data.eventType in ['section_view', 'chart_interact', 'buyback_calc', 'audio_play', 'comment_post', 'share_open']
+        && data.detail is string && data.detail.size() >= 1 && data.detail.size() <= 160
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSectionComment(data) {
+      return data.keys().hasAll([
+          'commentId', 'uid', 'authorName', 'sectionId', 'sectionLabel',
+          'contextSnapshot', 'body', 'status', 'visibility', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'commentId', 'uid', 'authorName', 'sectionId', 'sectionLabel',
+          'contextSnapshot', 'body', 'status', 'visibility', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.commentId)
+        && isValidId(data.uid)
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+        && isValidSectionId(data.sectionId)
+        && data.sectionLabel is string && data.sectionLabel.size() >= 1 && data.sectionLabel.size() <= 60
+        && data.contextSnapshot is string && data.contextSnapshot.size() <= 160
+        && data.body is string && data.body.size() >= 1 && data.body.size() <= 1000
+        && data.status is string && data.status.size() >= 4 && data.status.size() <= 12
+        && data.status in ['open', 'resolved']
+        && data.visibility is string && data.visibility.size() == 6 && data.visibility == 'shared'
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Collection 1: PII-Isolated Reader Contacts (Owner or Admin only)
+    match /readerContacts/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isBootstrappedAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidReaderContact(incoming())
+        && incoming().uid == userId
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidReaderContact(incoming())
+        && incoming().uid == existing().uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    // Collection 2: Reader Telemetry Sessions
+    match /readerSessions/{sessionId} {
+      allow get: if isSignedIn() && isValidId(sessionId) && (existing().uid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (isBootstrappedAdmin() || resource.data.uid == request.auth.uid);
+      allow create: if isVerifiedUser()
+        && isValidId(sessionId)
+        && isValidReaderSession(incoming())
+        && incoming().sessionId == sessionId
+        && incoming().startedAt == request.time
+        && incoming().lastSeenAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(sessionId)
+        && isValidReaderSession(incoming())
+        && existing().uid == request.auth.uid
+        && incoming().sessionId == existing().sessionId
+        && incoming().uid == existing().uid
+        && incoming().shareTag == existing().shareTag
+        && incoming().startedAt == existing().startedAt
+        && incoming().lastSeenAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'readerName', 'activeSectionId', 'activeSectionTitle', 'sectionDwell',
+          'totalDwellSec', 'interactionsCount', 'lastAction', 'isActive', 'lastSeenAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(sessionId);
+    }
+
+    // Collection 3: Immutable Reader Activity Events (Master Gate checks parent session)
+    match /readerEvents/{eventId} {
+      allow get: if isSignedIn() && isValidId(eventId) && (existing().uid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (isBootstrappedAdmin() || resource.data.uid == request.auth.uid);
+      allow create: if isVerifiedUser()
+        && isValidId(eventId)
+        && isValidReaderEvent(incoming())
+        && incoming().eventId == eventId
+        && incoming().createdAt == request.time
+        && exists(/databases/$(database)/documents/readerSessions/$(incoming().sessionId))
+        && get(/databases/$(database)/documents/readerSessions/$(incoming().sessionId)).data.uid == request.auth.uid;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(eventId);
+    }
+
+    // Collection 4: Shared Section-Pinned Comments (with Terminal State Lock & Admin Triage)
+    match /sectionComments/{commentId} {
+      allow get: if isSignedIn() && isValidId(commentId) && (
+        existing().visibility == 'shared' || existing().uid == request.auth.uid || isAdmin()
+      );
+      allow list: if isSignedIn() && (
+        isBootstrappedAdmin() || resource.data.visibility == 'shared' || resource.data.uid == request.auth.uid
+      );
+      allow create: if isVerifiedUser()
+        && isValidId(commentId)
+        && isValidSectionComment(incoming())
+        && incoming().commentId == commentId
+        && incoming().uid == request.auth.uid
+        && incoming().status == 'open'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(commentId)
+        && isValidSectionComment(incoming())
+        && incoming().commentId == existing().commentId
+        && incoming().uid == existing().uid
+        && incoming().sectionId == existing().sectionId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])) ||
+          (
+            existing().uid == request.auth.uid
+            && existing().status != 'resolved'
+            && incoming().status == existing().status
+            && incoming().diff(existing()).affectedKeys().hasOnly(['body', 'updatedAt'])
+          )
+        );
+      allow delete: if isVerifiedUser() && isValidId(commentId) && (existing().uid == request.auth.uid || isAdmin());
+    }
+
+    // Collection 5: Admin Role Registry (strictly read-only from client)
+    match /admins/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if false;
+      allow write: if false;
+    }
+  }
+}

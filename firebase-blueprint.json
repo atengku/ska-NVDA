@@ -1,0 +1,283 @@
+{
+  "entities": {
+    "ReaderContact": {
+      "title": "Reader Contact (PII Isolated)",
+      "description": "Private contact record linking a signed-in reader UID to their verified email for owner/admin telemetry attribution.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "updatedAt"]
+    },
+    "ReaderSession": {
+      "title": "Reader Telemetry Session",
+      "description": "Tracks a reader's active spread, cumulative dwell time per section, share link tag, and latest chart/calculator interaction.",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "readerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "shareTag": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 48,
+          "pattern": "^[a-zA-Z0-9_\\- ]*$"
+        },
+        "activeSectionId": {
+          "type": "string",
+          "enum": ["s01", "s01b", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10"]
+        },
+        "activeSectionTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "sectionDwell": {
+          "type": "object",
+          "description": "Map of sectionId to cumulative seconds spent viewing that spread (max 12 keys)."
+        },
+        "totalDwellSec": {
+          "type": "number"
+        },
+        "interactionsCount": {
+          "type": "number"
+        },
+        "lastAction": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastSeenAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "sessionId",
+        "uid",
+        "readerName",
+        "shareTag",
+        "activeSectionId",
+        "activeSectionTitle",
+        "sectionDwell",
+        "totalDwellSec",
+        "interactionsCount",
+        "lastAction",
+        "isActive",
+        "startedAt",
+        "lastSeenAt"
+      ]
+    },
+    "ReaderEvent": {
+      "title": "Reader Telemetry Event",
+      "description": "Immutable append-only activity log recording section views, chart filter switches, buyback calculator inputs, and podcast plays.",
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "readerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "shareTag": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 48,
+          "pattern": "^[a-zA-Z0-9_\\- ]*$"
+        },
+        "sectionId": {
+          "type": "string",
+          "enum": ["s01", "s01b", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10"]
+        },
+        "eventType": {
+          "type": "string",
+          "enum": ["section_view", "chart_interact", "buyback_calc", "audio_play", "comment_post", "share_open"]
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "eventId",
+        "uid",
+        "sessionId",
+        "readerName",
+        "shareTag",
+        "sectionId",
+        "eventType",
+        "detail",
+        "createdAt"
+      ]
+    },
+    "SectionComment": {
+      "title": "Section-Pinned Reader Comment",
+      "description": "Shared comment pinned to a specific spread with optional live chart/calculator context snapshot.",
+      "type": "object",
+      "properties": {
+        "commentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "sectionId": {
+          "type": "string",
+          "enum": ["s01", "s01b", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10"]
+        },
+        "sectionLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "contextSnapshot": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "resolved"]
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["shared"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "commentId",
+        "uid",
+        "authorName",
+        "sectionId",
+        "sectionLabel",
+        "contextSnapshot",
+        "body",
+        "status",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "Admin Role Record",
+      "description": "Server/console-managed admin registry granting full telemetry dashboard visibility.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        }
+      },
+      "required": ["role"]
+    }
+  },
+  "firestore": {
+    "/readerContacts/{userId}": {
+      "schema": { "$ref": "#/entities/ReaderContact" },
+      "description": "PII-isolated verified email & display name per reader; readable only by the user or document admin."
+    },
+    "/readerSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ReaderSession" },
+      "description": "Active and historical reader telemetry sessions with per-spread dwell time and latest interaction."
+    },
+    "/readerEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/ReaderEvent" },
+      "description": "Immutable append-only activity feed of section views, chart interactions, buyback calculator changes, and audio playback."
+    },
+    "/sectionComments/{commentId}": {
+      "schema": { "$ref": "#/entities/SectionComment" },
+      "description": "Section-pinned reader comments and annotations across all 11 spreads with open/resolved status."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Read-only admin membership documents."
+    }
+  }
+}

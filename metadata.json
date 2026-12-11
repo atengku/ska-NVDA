@@ -1,0 +1,8 @@
+{
+  "name": "Remix Nvidia Investments & Exposure",
+  "description": "Interactive SEC Form 13F portfolio report mapping Nvidia's $48.33B public equity holdings, AI stack exposure, circular GPU concentration risk, QoQ rebalancing, and 16-issuer historical ledger.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
