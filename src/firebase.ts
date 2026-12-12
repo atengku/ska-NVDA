@@ -9,7 +9,20 @@ export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
-export const ADMIN_EMAIL = 'azan.tengku@gmail.com';
+/* The owner address is not shipped in the bundle; only a one-way fingerprint of it is. Firestore rules do the real enforcement. */
+const OWNER_FINGERPRINT = '7150544079711824-8662534634915225';
+function fingerprint(s: string, seed: number): number {
+  let a = 0xdeadbeef ^ seed, b = 0x41c6ce57 ^ seed;
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+  b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+  return 4294967296 * (2097151 & b) + (a >>> 0);
+}
+function isOwnerEmail(email: string | null | undefined): boolean {
+  if (!email) return false;
+  const e = email.trim().toLowerCase();
+  return fingerprint(e, 7) + '-' + fingerprint(e, 91) === OWNER_FINGERPRINT;
+}
 
 export enum OperationType {
   CREATE = 'create',
@@ -64,7 +77,7 @@ export function handleFirestoreError(
 }
 
 export function isAdminUser(user: User | null): boolean {
-  return Boolean(user && user.emailVerified && user.email === ADMIN_EMAIL);
+  return Boolean(user && user.emailVerified && isOwnerEmail(user.email));
 }
 
 export async function signInWithGoogle(): Promise<User> {
