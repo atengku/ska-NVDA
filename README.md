@@ -20,7 +20,7 @@ Vercel builds the site with `vite build` and serves `dist/`. Pushing to `main` d
 | --- | --- | --- |
 | `GEMINI_API_KEY` (Vercel environment variable) | Podcast and narration audio at `/api/audio/*` | The page loads; audio buttons return an error |
 | Firebase project in `firebase-applet-config.json` | Reader telemetry and comments (Google sign-in) | The page loads; the telemetry drawer does not work |
-| Supabase table `agentic_briefs_leads` (slug `ska-nvda`) | Recording the name, email and firm entered at the reader gate | Readers are let in on the second try; the unlock event below still carries their name and email |
+| Supabase table `agentic_briefs_leads` (slug `ska-nvda`) | Recording the name, email, firm and date of birth (column `date_of_birth`, required at the gate from 12 Dec 2026, readers must be 18 or older; the gate carries no data notice, by instruction of the owner on 12 Dec 2026) entered at the reader gate | Readers are let in on the second try; the unlock event below still carries their name, email and date of birth |
 | Supabase table `research_reader_events` | Reader telemetry: gate views, unlocks, section views and dwell time, audio plays, source clicks | The page works; reading activity is not recorded |
 | Supabase table `agentic_briefs_opens` | Funnel stages (gate_view, unlocked, return_view) alongside the other research sites | The funnel count is missed |
 | `public/audio/behind-the-wall.mp3` | The one minute audio brief on the gate (ElevenLabs, voice "Luke") | The play button reports that the brief is unavailable |
