@@ -4505,7 +4505,7 @@
     .saa-jump-link:hover, .saa-jump-link:focus-visible { background:var(--violet-ink); }
   </style>
   <script>
-    (function () { try { if (!localStorage.getItem('saa.nvda.reader.v1')) document.documentElement.classList.add('saa-gated'); } catch (e) { document.documentElement.classList.add('saa-gated'); } })();
+    (function () { try { if (!sessionStorage.getItem('saa.nvda.reader.v2')) document.documentElement.classList.add('saa-gated'); } catch (e) { document.documentElement.classList.add('saa-gated'); } })();
   </script>
 
   <style id="saa-brand-styles">
@@ -9537,7 +9537,7 @@
   </div>
   <script>
     (function () {
-      var SB = 'https://bhfhftftrisehdlcfvfd.supabase.co', KEY = 'sb_publishable_Q00v9xTyA2PmRWyHon0LGA_xlaQRy6H', SLUG = 'ska-nvda', RK = 'saa.nvda.reader.v1';
+      var SB = 'https://bhfhftftrisehdlcfvfd.supabase.co', KEY = 'sb_publishable_Q00v9xTyA2PmRWyHon0LGA_xlaQRy6H', SLUG = 'ska-nvda', RK = 'saa.nvda.reader.v2';
       var root = document.documentElement, gate = document.getElementById('saaGate');
       var ua = (navigator.userAgent || '').slice(0, 300), ref = (document.referrer || '').slice(0, 300) || null;
       function uuid() {
@@ -9545,7 +9545,7 @@
         return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
       }
       var sid = uuid(), sent = 0;
-      function reader() { try { var v = JSON.parse(localStorage.getItem(RK)); return (v && typeof v === 'object') ? v : null; } catch (e) { return null; } }
+      function reader() { try { var v = JSON.parse(sessionStorage.getItem(RK)); return (v && typeof v === 'object') ? v : null; } catch (e) { return null; } }
       function post(table, row) {
         return fetch(SB + '/rest/v1/' + table, { method: 'POST', keepalive: true,
           headers: { 'Content-Type': 'application/json', 'Content-Profile': 'public', 'apikey': KEY, 'Prefer': 'return=minimal' },
@@ -9646,7 +9646,7 @@
         if (!dob.iso) { err.textContent = dob.minor ? 'This research is for readers aged 18 and over.' : 'Please enter your date of birth: day, month and four digit year.'; dob.el.focus(); return; }
         err.textContent = ''; btn.disabled = true; btn.textContent = 'Unlocking';
         function letIn(how) {
-          try { localStorage.setItem(RK, JSON.stringify({ name: name, email: email, org: org || null, at: new Date().toISOString() })); } catch (x) {}
+          try { sessionStorage.setItem(RK, JSON.stringify({ name: name, email: email, org: org || null, at: new Date().toISOString() })); } catch (x) {}
           /* The unlock event carries the name and email too, so the reader is recorded even if the lead insert failed. */
           /* The date of birth rides on the event only when the lead insert failed, so it is still on record. It is not kept in the browser. */
           ev(how, 'gate', null, how === 'unlock_fallback' ? { org: org || null, date_of_birth: dob.iso } : { org: org || null }); stage(how); open();
