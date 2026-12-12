@@ -137,7 +137,7 @@ const RAW_NODES: ContagionNode[] = [
     headlineStat: '$233.5B Guarantee Cap · $99B Book',
     summary: 'Central GPU OEM & circular financing guarantor. Holds $99B strategic portfolio (91.1% / $21.6B H1 FY27 non-cash gains) alongside $32.37B LT debt and $233.5B SPV first-loss caps.',
     props: [
-      { k: 'Neo4j Loss PageRank', v: '0.4894 (#2)' },
+      { k: 'Loss Exposure Score', v: '0.4894 (#2)' },
       { k: 'Strategic Portfolio', v: '$99.0B ($48.33B 13F)' },
       { k: 'H1 FY27 Non-Cash Gains', v: '$21.6B (91.1%)' },
       { k: 'Long-Term Debt', v: '$32.37B (4.3× YoY)' },
@@ -155,7 +155,7 @@ const RAW_NODES: ContagionNode[] = [
     headlineStat: '$72.5B 1st-Lien Custom XPU Credit',
     summary: 'Custom ASIC/XPU financier holding $43.5B 1st-lien on SPV_AVGO_63B and $29B on SPV_BIGSKY_35B, giving Broadcom decisive Section 363(k) credit-bid reclaim power over proprietary silicon.',
     props: [
-      { k: 'Neo4j Loss PageRank', v: '0.2997 (#5)' },
+      { k: 'Loss Exposure Score', v: '0.2997 (#5)' },
       { k: 'SPV_AVGO_63B 1st-Lien', v: '$43.5B (69.0%)' },
       { k: 'SPV_BIGSKY_35B Senior', v: '$29.0B (82.9%)' },
       { k: 'Distress Mechanism', v: '363(k) Credit-Bid' },
@@ -172,7 +172,7 @@ const RAW_NODES: ContagionNode[] = [
     headlineStat: 'MI350/MI400 Challenger GPU',
     summary: 'Secondary merchant GPU supplier to hyperscalers and neoclouds without carrying $200B+ off-balance-sheet SPV guarantee caps.',
     props: [
-      { k: 'Neo4j Loss PageRank', v: '0.1140' },
+      { k: 'Loss Exposure Score', v: '0.1140' },
       { k: 'SPV Guarantee Exposure', v: 'Minimal / Uncapped' },
       { k: 'Role', v: 'Merchant GPU Alternative' },
     ],
@@ -188,7 +188,7 @@ const RAW_NODES: ContagionNode[] = [
     headlineStat: 'CloudMatrix 384 Supernode Threat',
     summary: 'Architect of Ascend-powered CloudMatrix 384 racks (300 PFLOPS / 49 TB HBM2e), compressing sovereign & Asian AI pricing power and pressuring NVDA SPV GPU residual valuations.',
     props: [
-      { k: 'Neo4j Loss PageRank', v: '0.0920' },
+      { k: 'Loss Exposure Score', v: '0.0920' },
       { k: 'Flagship Rack', v: 'CM384 (300 PFLOPS)' },
       { k: 'Memory Envelope', v: '49 TB HBM2e Pool' },
       { k: 'Contagion Channel', v: 'NVL72 Residual Compression' },
@@ -242,7 +242,7 @@ const RAW_NODES: ContagionNode[] = [
     headlineStat: '$500B · $125B NVDA 25% Floor',
     summary: 'Flagship multi-tenant GPU financing platform. NVDA absorbs the first 25% ($125B); senior Wall Street and institutional credit syndicates carry $375B of unhedged residual risk past −25%.',
     props: [
-      { k: 'Neo4j Loss PageRank', v: '0.2748 (#9)' },
+      { k: 'Loss Exposure Score', v: '0.2748 (#9)' },
       { k: 'Total Facility', v: '$500.0B' },
       { k: 'NVDA First-Loss Cap', v: '$125.0B (25.0%)' },
       { k: 'Unhedged Residual', v: '$375.0B (75.0%)' },
@@ -259,7 +259,7 @@ const RAW_NODES: ContagionNode[] = [
     headlineStat: '$105B · $105B NVDA 100% Guar.',
     summary: 'Dedicated Ohio power-and-compute SPV serving OpenAI. Carries an extraordinary 100% ($105B) NVIDIA principal guarantee, eliminating senior lender loss at the cost of full OEM tail exposure.',
     props: [
-      { k: 'Neo4j Loss PageRank', v: '0.2775 (#8)' },
+      { k: 'Loss Exposure Score', v: '0.2775 (#8)' },
       { k: 'Total Facility', v: '$105.0B' },
       { k: 'NVDA Guarantee Cap', v: '$105.0B (100.0%)' },
       { k: 'Primary Lessee', v: 'OpenAI (Stargate OH)' },
@@ -293,7 +293,7 @@ const RAW_NODES: ContagionNode[] = [
     headlineStat: '$40B · $0 NVDA Floor (SpaceX)',
     summary: 'Apollo Atlas SP structured Rubin GPU lease for SpaceX/xAI. NVIDIA engineered a $0 first-loss floor, shifting 100% ($40B) of unhedged collateral residual risk into PUBLIC_IG bond markets.',
     props: [
-      { k: 'Neo4j Loss PageRank', v: '0.2775 (#7)' },
+      { k: 'Loss Exposure Score', v: '0.2775 (#7)' },
       { k: 'Total Facility', v: '$40.0B' },
       { k: 'NVDA First-Loss Cap', v: '$0.0B (0.0% Floor)' },
       { k: 'Unhedged Risk Bearer', v: 'PUBLIC_IG / Atlas SP' },
@@ -457,7 +457,7 @@ const RAW_NODES: ContagionNode[] = [
     headlineStat: 'PR 0.2863 (#6) · Dual IPO + SPV',
     summary: 'Lead IPO bookrunner for SpaceX ($86.2B) and Anthropic ($64.35B) while structuring and holding senior tranches across FAC_NVDA_500B, SB_ENERGY_OH, and FAC_ANT_15B.',
     props: [
-      { k: 'Neo4j Loss PageRank', v: '0.2863 (#6)' },
+      { k: 'Loss Exposure Score', v: '0.2863 (#6)' },
       { k: 'IPO Fee Mandates', v: 'SpaceX + Anthropic ($150.6B)' },
       { k: 'Senior SPV Exposure', v: '$68.5B Syndicated/Held' },
       { k: 'Conflict Flag', v: 'Double-Dip: Fees + Credit' },
@@ -474,7 +474,7 @@ const RAW_NODES: ContagionNode[] = [
     headlineStat: 'PR 0.2629 (#10) · Dual IPO + SPV',
     summary: 'Co-lead SpaceX/xAI & Anthropic IPO bank simultaneously syndicating senior debt on SPV_ATLAS_40B, FAC_NVDA_500B, and FAC_ANT_15B.',
     props: [
-      { k: 'Neo4j Loss PageRank', v: '0.2629 (#10)' },
+      { k: 'Loss Exposure Score', v: '0.2629 (#10)' },
       { k: 'IPO Fee Mandates', v: 'SpaceX ($86.2B) + ANT' },
       { k: 'Senior SPV Exposure', v: '$62.0B Arranged/Held' },
       { k: 'Conflict Flag', v: 'Double-Dip: Fees + Credit' },
@@ -491,7 +491,7 @@ const RAW_NODES: ContagionNode[] = [
     headlineStat: 'Senior Warehouse + IPO Syndicate',
     summary: 'Top balance-sheet senior warehouse lender across FAC_NVDA_500B, FAC_ANT_15B, and SB_ENERGY_OH while competing for SpaceX & Anthropic IPO bookrunner economics.',
     props: [
-      { k: 'Neo4j Loss PageRank', v: '0.2380' },
+      { k: 'Loss Exposure Score', v: '0.2380' },
       { k: 'IPO Fee Mandates', v: 'SpaceX + Anthropic' },
       { k: 'Senior SPV Exposure', v: '$58.0B Warehouse Lines' },
     ],
@@ -507,7 +507,7 @@ const RAW_NODES: ContagionNode[] = [
     headlineStat: 'IG Conduit + IPO Co-Manager',
     summary: 'Securitizes GPU-backed senior tranches into public investment-grade ABS sleeves while participating in SpaceX and Anthropic IPO underwriting.',
     props: [
-      { k: 'Neo4j Loss PageRank', v: '0.1960' },
+      { k: 'Loss Exposure Score', v: '0.1960' },
       { k: 'IPO Mandate', v: 'SpaceX + Anthropic Syndicate' },
       { k: 'Senior SPV Exposure', v: '$34.0B ABS/Credit' },
     ],
@@ -523,7 +523,7 @@ const RAW_NODES: ContagionNode[] = [
     headlineStat: 'SPV Trustee + Underwriter',
     summary: 'Cross-border GPU lease arranger and Anthropic/SpaceX IPO syndicate participant bridging senior SPV paper into institutional fixed-income pools.',
     props: [
-      { k: 'Neo4j Loss PageRank', v: '0.1820' },
+      { k: 'Loss Exposure Score', v: '0.1820' },
       { k: 'IPO Mandate', v: 'SpaceX + Anthropic Syndicate' },
       { k: 'Senior SPV Exposure', v: '$28.0B Credit/ABS' },
     ],
@@ -539,7 +539,7 @@ const RAW_NODES: ContagionNode[] = [
     headlineStat: 'PR 0.4329 (#3) · Atlas SP Originator',
     summary: 'Originator of the $40B SpaceX Rubin lease via Atlas SP ($0 NVDA floor) and major co-anchor across the $500B GPU platform, distributing senior notes into PUBLIC_IG and insurance sleeves.',
     props: [
-      { k: 'Neo4j Loss PageRank', v: '0.4329 (#3)' },
+      { k: 'Loss Exposure Score', v: '0.4329 (#3)' },
       { k: 'Atlas SP SpaceX Lease', v: '$40.0B ($0 NVDA Floor)' },
       { k: 'FAC_NVDA_500B Slice', v: '$85.0B Private Credit' },
       { k: 'Distribution Sink', v: 'PUBLIC_IG + Insurance' },
@@ -556,7 +556,7 @@ const RAW_NODES: ContagionNode[] = [
     headlineStat: 'PR 0.4083 (#4) · $19.5B Junior Slice',
     summary: 'Holds the $19.5B unhedged junior tranche behind Broadcom’s $43.5B 1st-lien on SPV_AVGO_63B, plus lead private-credit exposure to CoreWeave ($8.5B/$2.3B) and FAC_NVDA_500B.',
     props: [
-      { k: 'Neo4j Loss PageRank', v: '0.4083 (#4)' },
+      { k: 'Loss Exposure Score', v: '0.4083 (#4)' },
       { k: 'SPV_AVGO_63B Junior', v: '$19.5B (Subordinated)' },
       { k: 'CoreWeave Debt Lead', v: '$10.8B Facilities A & B' },
       { k: '363(k) Wipeout Risk', v: 'High under AVGO Reclaim' },
@@ -668,9 +668,9 @@ const RAW_NODES: ContagionNode[] = [
     colIndex: 6,
     pagerank: 0.9848,
     headlineStat: 'PR 0.9848 (#1 Terminal Sink)',
-    summary: 'Highest-ranked contagion loss-sink in the 8-iteration Neo4j reversed PageRank audit. Absorbs $40B of $0-floor SpaceX Atlas SP paper and syndicated senior tranches past the 25% OEM cliff.',
+    summary: 'Highest-ranked contagion loss-sink in the loss-flow audit. Absorbs $40B of $0-floor SpaceX Atlas SP paper and syndicated senior tranches past the 25% OEM cliff.',
     props: [
-      { k: 'Neo4j Loss PageRank', v: '0.9848 (#1 Overall)' },
+      { k: 'Loss Exposure Score', v: '0.9848 (#1 Overall)' },
       { k: 'Atlas SP $0-Floor Load', v: '$40.0B Unhedged' },
       { k: 'Senior ABS Syndication', v: '>$210B IG Tranches' },
       { k: 'Systemic Role', v: 'Terminal Contagion Sink' },
@@ -687,7 +687,7 @@ const RAW_NODES: ContagionNode[] = [
     headlineStat: 'Infrastructure & Private Credit',
     summary: 'Institutional AI infrastructure equity and private-credit sleeves co-funding FAC_NVDA_500B, SB_ENERGY_OH, and hyperscale power/data-center shells.',
     props: [
-      { k: 'Neo4j Loss PageRank', v: '0.2540' },
+      { k: 'Loss Exposure Score', v: '0.2540' },
       { k: 'Core Co-Investments', v: '$500B Platform + Stargate' },
       { k: 'Risk Profile', v: 'Senior / Mezzanine Blend' },
     ],
@@ -891,8 +891,8 @@ const LENS_META: Record<GraphLens, { label: string; summary: string; defaultFocu
     defaultFocus: 'NVDA',
   },
   pagerank: {
-    label: 'Contagion PageRank',
-    summary: 'Nodes scaled by live Neo4j 8-iteration reversed loss centrality: PUBLIC_IG (0.9848) absorbs terminal residual risk ahead of NVDA (0.4894) and APO (0.4329).',
+    label: 'Contagion Score',
+    summary: 'Nodes scaled by loss exposure score: PUBLIC_IG (0.9848) absorbs terminal residual risk ahead of NVDA (0.4894) and APO (0.4329).',
     defaultFocus: 'PUBLIC_IG',
   },
   'double-dip': {
@@ -1131,7 +1131,7 @@ function initContagionGraph(): void {
       <div class="cg-insp-kicker">
         <span class="mono-meta" style="color:var(--violet-ink);text-transform:uppercase;letter-spacing:0.06em;">${roleMeta.title}</span>
         <span class="mono-meta" aria-hidden="true">·</span>
-        <span class="mono-meta num">PR ${node.pagerank.toFixed(4)}</span>
+        <span class="mono-meta num">Score ${node.pagerank.toFixed(4)}</span>
       </div>
       <h4 class="cg-insp-title">${node.label}</h4>
       <div class="cg-insp-code num">${node.id} · ${node.headlineStat}</div>
@@ -1440,7 +1440,7 @@ function initContagionGraph(): void {
       .attr('class', 'cg-node')
       .attr('tabindex', 0)
       .attr('role', 'button')
-      .attr('aria-label', (d) => `${d.label} (${d.id}), ${ROLE_META[d.role].title}, PageRank ${d.pagerank.toFixed(4)}`)
+      .attr('aria-label', (d) => `${d.label} (${d.id}), ${ROLE_META[d.role].title}, loss exposure score ${d.pagerank.toFixed(4)}`)
       .style('cursor', 'pointer')
       .on('click', (ev: MouseEvent, d) => {
         ev.stopPropagation();
@@ -1458,7 +1458,7 @@ function initContagionGraph(): void {
         window.__folioTooltip?.show(
           this,
           {
-            cat: `${ROLE_META[d.role].title} · PR ${d.pagerank.toFixed(4)}`,
+            cat: `${ROLE_META[d.role].title} · Score ${d.pagerank.toFixed(4)}`,
             val: `${d.shortLabel} — ${d.headlineStat}`,
             sub: d.summary.slice(0, 115) + '…',
           },
@@ -1469,7 +1469,7 @@ function initContagionGraph(): void {
         window.__folioTooltip?.show(
           this,
           {
-            cat: `${ROLE_META[d.role].title} · PR ${d.pagerank.toFixed(4)}`,
+            cat: `${ROLE_META[d.role].title} · Score ${d.pagerank.toFixed(4)}`,
             val: `${d.shortLabel} — ${d.headlineStat}`,
             sub: d.summary.slice(0, 115) + '…',
           },
@@ -1690,7 +1690,7 @@ function initContagionGraph(): void {
             <th>Entity ID</th>
             <th>Institution / Vehicle</th>
             <th>Role</th>
-            <th class="is-num">8-Iter Reversed PageRank</th>
+            <th class="is-num">Loss Exposure Score</th>
             <th>Contagion Mechanism</th>
           </tr>
         </thead>
@@ -1828,13 +1828,13 @@ function initContagionGraph(): void {
   // Accessible Figure Caption + Data Table toggle
   window.__folioCaption?.('cap11_graph', {
     fig: 'FIG. 12A',
-    caption: `Neo4j AuraDB circular financing topology (${nodes.length} entities, ${CORE_EDGES.length} directed core edges) across 8 functional tiers with live reversed loss-sink PageRank.`,
+    caption: `Neo4j AuraDB circular financing topology (${nodes.length} entities, ${CORE_EDGES.length} directed core edges) across 8 functional tiers with a loss exposure score for each entity.`,
     source: 'Source: Neo4j AuraDB 8-iteration reversed contagion audit, SEC Form 13F-HR (Q3 2026), and structured SPV filings.',
     cols: [
       { label: 'Rank', num: true },
       { label: 'Entity', num: false },
       { label: 'Role', num: false },
-      { label: 'Loss PageRank', num: true },
+      { label: 'Loss Exposure Score', num: true },
       { label: 'Headline Exposure', num: false },
     ],
     rows: AUDIT_C_ROWS.map((r) => [
