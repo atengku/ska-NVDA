@@ -4522,12 +4522,12 @@
     .saa-footer-brand { margin-bottom:var(--s-4, 16px); }
 
     html.saa-gated, html.saa-gated body { overflow:hidden; }
-    #saaGate { position:fixed; inset:0; z-index:2147483000; display:flex; align-items:flex-start; justify-content:center; padding:28px 16px; overflow:auto; color:#EAEAEA; background-color:#050608; background-image:linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px); background-size:40px 40px; font-family:Inter, "Segoe UI", system-ui, sans-serif; font-weight:300; }
+    #saaGate { position:fixed; inset:0; z-index:2147483000; display:flex; align-items:flex-start; justify-content:center; padding:14px 16px; overflow:auto; color:#EAEAEA; background-color:#050608; background-image:linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px); background-size:40px 40px; font-family:Inter, "Segoe UI", system-ui, sans-serif; font-weight:300; }
     #saaGate[hidden] { display:none; }
     #saaGate * { box-sizing:border-box; }
-    .saa-gate-card { width:100%; max-width:640px; margin:auto; border:1px solid rgba(196,162,92,0.2); background:rgba(10,12,16,0.82); padding:36px 36px 30px; }
-    .saa-gate-eyebrow { font-family:"IBM Plex Mono", monospace; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#C4A25C; margin:26px 0 14px; }
-    .saa-gate-card h2 { font-family:Calibri, "Segoe UI", Inter, sans-serif; font-weight:400; font-size:38px; line-height:1.07; letter-spacing:-0.01em; margin:0 0 16px; color:#EAEAEA; }
+    .saa-gate-card { width:100%; max-width:640px; margin:auto; border:1px solid rgba(196,162,92,0.2); background:rgba(10,12,16,0.82); padding:22px 32px 26px; }
+    .saa-gate-eyebrow { font-family:"IBM Plex Mono", monospace; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#C4A25C; margin:14px 0 8px; }
+    .saa-gate-card h2 { font-family:Calibri, "Segoe UI", Inter, sans-serif; font-weight:400; font-size:30px; line-height:1.08; letter-spacing:-0.01em; margin:0 0 14px; color:#EAEAEA; }
     .saa-gate-card h2 em { color:#C4A25C; font-style:italic; }
     .saa-gate-teaser { font-size:15.5px; line-height:1.6; color:#EAEAEA; margin:0 0 12px; }
     .saa-gate-teaser strong { font-weight:600; color:#fff; }
@@ -4536,34 +4536,42 @@
     .saa-gate-strip > div:last-child { border-right:0; }
     .saa-gate-big { font-family:Calibri, "Segoe UI", Inter, sans-serif; font-size:27px; line-height:1; color:#C4A25C; }
     .saa-gate-lbl { font-family:"IBM Plex Mono", monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:#8B8D91; margin-top:8px; line-height:1.45; }
-    .saa-gate-audio { display:flex; align-items:center; gap:14px; margin:0 0 24px; padding:12px 14px; background:#000; border:1px solid rgba(255,255,255,0.1); }
-    .saa-gate-audio button { flex:0 0 auto; width:44px; height:44px; border:1px solid #C4A25C; background:transparent; color:#C4A25C; font-size:15px; cursor:pointer; border-radius:0; }
+    /* The player takes one fifth of the screen height. */
+    .saa-gate-audio { display:flex; align-items:center; gap:18px; height:20vh; height:20svh; min-height:104px; margin:0 0 8px; padding:12px 18px; background:#000; border:1px solid rgba(196,162,92,0.35); }
+    .saa-gate-audio button { flex:0 0 auto; width:64px; height:64px; border:1px solid #C4A25C; background:transparent; color:#C4A25C; font-size:22px; cursor:pointer; border-radius:0; }
+    .saa-gate-more { margin-top:26px; padding-top:22px; border-top:1px solid rgba(255,255,255,0.1); }
+    .saa-gate-more .saa-gate-strip { margin-bottom:0; }
     .saa-gate-audio button:hover, .saa-gate-audio button:focus-visible { background:#C4A25C; color:#050608; outline:none; }
     .saa-gate-audio-txt { flex:1 1 auto; min-width:0; }
-    .saa-gate-audio-title { font-family:"IBM Plex Mono", monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#C4A25C; }
-    .saa-gate-audio-sub { font-size:12.5px; color:#8B8D91; margin-top:3px; }
-    .saa-gate-bar { height:2px; background:rgba(255,255,255,0.12); margin-top:9px; }
+    .saa-gate-audio-title { font-family:"IBM Plex Mono", monospace; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:#C4A25C; }
+    .saa-gate-audio-sub { font-size:13.5px; color:#8B8D91; margin-top:5px; }
+    .saa-gate-bar { height:3px; background:rgba(255,255,255,0.12); margin-top:12px; }
     .saa-gate-bar > i { display:block; height:100%; width:0; background:#C4A25C; }
     .saa-gate-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    .saa-gate-card label { display:block; font-family:"IBM Plex Mono", monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#8B8D91; margin:12px 0 6px; }
-    .saa-gate-card input { width:100%; padding:12px 12px; font:400 16px Inter, "Segoe UI", system-ui, sans-serif; color:#EAEAEA; background:#050608; border:1px solid rgba(255,255,255,0.18); border-radius:0; }
+    .saa-gate-card label { display:block; font-family:"IBM Plex Mono", monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#8B8D91; margin:9px 0 5px; }
+    .saa-gate-card input { width:100%; padding:10px 12px; font:400 16px Inter, "Segoe UI", system-ui, sans-serif; color:#EAEAEA; background:#050608; border:1px solid rgba(255,255,255,0.18); border-radius:0; }
     .saa-gate-card input:focus, .saa-gate-card select:focus { outline:none; border-color:#C4A25C; }
-    .saa-gate-card select { width:100%; padding:12px 12px; font:400 16px Inter, "Segoe UI", system-ui, sans-serif; color:#EAEAEA; background:#050608; border:1px solid rgba(255,255,255,0.18); border-radius:0; -webkit-appearance:none; appearance:none; }
+    .saa-gate-card select { width:100%; padding:10px 12px; font:400 16px Inter, "Segoe UI", system-ui, sans-serif; color:#EAEAEA; background:#050608; border:1px solid rgba(255,255,255,0.18); border-radius:0; -webkit-appearance:none; appearance:none; }
     .saa-gate-card select:invalid { color:#5c5e63; }
     .saa-gate-card select option { color:#EAEAEA; background:#0A0C10; }
     .saa-gate-dob { border:0; padding:0; margin:0; min-width:0; }
-    .saa-gate-dob legend { padding:0; font-family:"IBM Plex Mono", monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#8B8D91; margin:12px 0 6px; }
+    .saa-gate-dob legend { padding:0; font-family:"IBM Plex Mono", monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#8B8D91; margin:9px 0 5px; }
     .saa-gate-dob-row { display:grid; grid-template-columns:0.8fr 1.6fr 1fr; gap:12px; }
     .saa-gate-card input::placeholder { color:#5c5e63; }
-    .saa-gate-unlock { margin-top:20px; width:100%; padding:15px 14px; font-family:"IBM Plex Mono", monospace; font-size:12.5px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:#050608; background:#C4A25C; border:1px solid #C4A25C; border-radius:0; cursor:pointer; }
+    .saa-gate-unlock { margin-top:6px; width:100%; padding:15px 14px; font-family:"IBM Plex Mono", monospace; font-size:12.5px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:#050608; background:#C4A25C; border:1px solid #C4A25C; border-radius:0; cursor:pointer; }
     .saa-gate-unlock:hover, .saa-gate-unlock:focus-visible { background:#d8b874; outline:none; }
     .saa-gate-unlock[disabled] { opacity:0.6; cursor:progress; }
-    .saa-gate-err { min-height:1.3em; font-size:13px; color:#D24A4A; margin:10px 0 0; }
+    .saa-gate-err { min-height:1.2em; font-size:13px; color:#D24A4A; margin:6px 0 0; }
     .saa-gate-fine { font-size:12.5px; line-height:1.5; color:#8B8D91; margin:14px 0 0; }
     @media (max-width: 560px) {
-      .saa-gate-card { padding:24px 20px 22px; }
-      .saa-gate-card h2 { font-size:30px; }
-      .saa-gate-row { grid-template-columns:1fr; gap:0; }
+      #saaGate { padding:8px 8px; }
+      .saa-gate-card { padding:16px 16px 20px; }
+      .saa-gate-card h2 { font-size:23px; margin-bottom:10px; }
+      .saa-gate-eyebrow { display:none; }
+      .saa-gate-card .saa-lockup { margin-bottom:10px; }
+      .saa-gate-audio { gap:14px; padding:10px 14px; }
+      .saa-gate-audio button { width:56px; height:56px; }
+      .saa-gate-row { gap:10px; }
       .saa-gate-strip { grid-template-columns:1fr; }
       .saa-gate-strip > div { border-right:0; border-bottom:1px solid rgba(255,255,255,0.1); }
       .saa-gate-strip > div:last-child { border-bottom:0; }
@@ -9486,21 +9494,14 @@
       <span class="saa-lockup saa-lockup--lg saa-lockup--bare" role="img" aria-label="Seeking Alpha Advisors. Research, Advisory and Execution."><span class="saa-lockup-name">Seeking <em>Alpha</em> Advisors</span><span class="saa-lockup-tag">Research, Advisory &amp; Execution</span></span>
       <p class="saa-gate-eyebrow">Research / NVIDIA / December 2026</p>
       <h2 id="saaGateTitle">The <em>best chips</em> on earth, a market it cannot sell to, and the money that loops back.</h2>
-      <p class="saa-gate-teaser">NVIDIA lost its founder and got him back in <strong>eleven days</strong>. While the world watched the drama, we followed the money and the silicon.</p>
-      <p class="saa-gate-teaser">Behind this wall are <strong>fourteen sections</strong>: the $48.33bn equity book NVIDIA holds in its own customers, the buyback arithmetic, the guarantees that sit off the balance sheet, and our new research on the question nobody answers straight. If China is banned from buying the best chips, <strong>what is it training on?</strong> We trace the routes, price every chip, and show who keeps the margin. Every figure links to its source.</p>
-      <div class="saa-gate-strip" aria-label="Three numbers from the research">
-        <div><div class="saa-gate-big">$48.33bn</div><div class="saa-gate-lbl">Equity book, mapped holding by holding</div></div>
-        <div><div class="saa-gate-big">11 days</div><div class="saa-gate-lbl">Founder out, founder back</div></div>
-        <div><div class="saa-gate-big">9x</div><div class="saa-gate-lbl">What a banned chip server fetches in China</div></div>
-      </div>
       <div class="saa-gate-audio">
-        <button type="button" id="saaBriefBtn" aria-label="Play the one minute audio brief">&#9654;</button>
+        <button type="button" id="saaBriefBtn" aria-label="Play the audio overview">&#9654;</button>
         <div class="saa-gate-audio-txt">
-          <div class="saa-gate-audio-title">Hear it first: the one minute brief</div>
-          <div class="saa-gate-audio-sub" id="saaBriefSub">What is behind the wall, in under a minute.</div>
+          <div class="saa-gate-audio-title">The overview, in 45 seconds</div>
+          <div class="saa-gate-audio-sub" id="saaBriefSub">What is behind the wall.</div>
           <div class="saa-gate-bar" aria-hidden="true"><i id="saaBriefBar"></i></div>
         </div>
-        <audio id="saaBriefAudio" preload="none" src="./audio/behind-the-wall.mp3"></audio>
+        <audio id="saaBriefAudio" preload="auto" src="./audio/behind-the-wall.mp3"></audio>
       </div>
       <label for="saaGateName">Name</label>
       <input id="saaGateName" name="name" type="text" autocomplete="name" maxlength="120" placeholder="Your name" required>
@@ -9523,6 +9524,15 @@
       </fieldset>
       <p class="saa-gate-err" id="saaGateErr" role="alert"></p>
       <button type="submit" class="saa-gate-unlock" id="saaGateBtn">Unlock the full research</button>
+      <div class="saa-gate-more">
+      <p class="saa-gate-teaser">NVIDIA lost its founder and got him back in <strong>eleven days</strong>. While the world watched the drama, we followed the money and the silicon.</p>
+      <p class="saa-gate-teaser">Behind this wall are <strong>fourteen sections</strong>: the $48.33bn equity book NVIDIA holds in its own customers, the buyback arithmetic, the guarantees that sit off the balance sheet, and our new research on the question nobody answers straight. If China is banned from buying the best chips, <strong>what is it training on?</strong> We trace the routes, price every chip, and show who keeps the margin. Every figure links to its source.</p>
+      <div class="saa-gate-strip" aria-label="Three numbers from the research">
+        <div><div class="saa-gate-big">$48.33bn</div><div class="saa-gate-lbl">Equity book, mapped holding by holding</div></div>
+        <div><div class="saa-gate-big">11 days</div><div class="saa-gate-lbl">Founder out, founder back</div></div>
+        <div><div class="saa-gate-big">9x</div><div class="saa-gate-lbl">What a banned chip server fetches in China</div></div>
+      </div>
+      </div>
     </form>
   </div>
   <script>
@@ -9582,19 +9592,33 @@
 
       var audio = document.getElementById('saaBriefAudio'), abtn = document.getElementById('saaBriefBtn');
       var abar = document.getElementById('saaBriefBar'), asub = document.getElementById('saaBriefSub');
+      /* Play on arrival. Browsers that block sound before a tap start it on the first tap or key press instead. */
+      var userPaused = false, autoTried = false;
+      function autoStart() {
+        if (userPaused || !audio.paused || gate.hidden) return;
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () { if (!autoTried) { autoTried = true; asub.textContent = 'Tap anywhere to hear it.'; } });
+      }
+      function firstGesture(e) {
+        gate.removeEventListener('pointerdown', firstGesture, true); gate.removeEventListener('keydown', firstGesture, true);
+        if (e.target && e.target.closest && e.target.closest('#saaBriefBtn')) return;
+        autoStart();
+      }
+      gate.addEventListener('pointerdown', firstGesture, true); gate.addEventListener('keydown', firstGesture, true);
       abtn.addEventListener('click', function () {
+        userPaused = !audio.paused;
         if (audio.paused) { var p = audio.play(); if (p && p.catch) p.catch(function () { asub.textContent = 'The audio could not be played on this device.'; }); }
         else { audio.pause(); }
       });
-      audio.addEventListener('play', function () { abtn.innerHTML = '&#10073;&#10073;'; abtn.setAttribute('aria-label', 'Pause the audio brief'); ev('audio_play', 'gate', Math.round(audio.currentTime * 1000)); });
-      audio.addEventListener('pause', function () { abtn.innerHTML = '&#9654;'; abtn.setAttribute('aria-label', 'Play the one minute audio brief'); });
+      audio.addEventListener('play', function () { abtn.innerHTML = '&#10073;&#10073;'; abtn.setAttribute('aria-label', 'Pause the audio overview'); asub.textContent = 'What is behind the wall.'; ev('audio_play', 'gate', Math.round(audio.currentTime * 1000)); });
+      audio.addEventListener('pause', function () { abtn.innerHTML = '&#9654;'; abtn.setAttribute('aria-label', 'Play the audio overview'); });
       audio.addEventListener('timeupdate', function () { if (audio.duration) abar.style.width = (100 * audio.currentTime / audio.duration).toFixed(1) + '%'; });
       audio.addEventListener('ended', function () { ev('audio_end', 'gate', Math.round((audio.duration || 0) * 1000)); asub.textContent = 'That is the brief. The full research is one step away.'; });
       audio.addEventListener('error', function () { asub.textContent = 'The audio brief is not available right now.'; });
 
       if (reader()) { stage('return_view'); ev('return_view'); open(); return; }
       gate.hidden = false; root.classList.add('saa-gated');
-      stage('gate_view'); ev('gate_view');
+      stage('gate_view'); ev('gate_view'); autoStart();
 
       var form = document.getElementById('saaGateForm'), err = document.getElementById('saaGateErr'), btn = document.getElementById('saaGateBtn');
       var nameEl = document.getElementById('saaGateName'), emailEl = document.getElementById('saaGateEmail'), orgEl = document.getElementById('saaGateOrg');
