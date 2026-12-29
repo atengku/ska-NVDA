@@ -5,6 +5,7 @@ NVIDIA investments, exposure and the field. Published by Seeking Alpha Advisors,
 ## What is here
 
 - `index.html`: the whole report. Sections 1 to 13 are the SEC Form 13F exposure study. Section 14, "NVIDIA vs the Illusion of Demand", is the Seeking Alpha Advisors research note on chips, China and the leadership change.
+- Section 15, "Scorecard", scores five November calls against the Form 10-Q filed 9 December 2026 and sets cash in against cash out. Its source register is `public/research/nvidia-scorecard-sources.json`. It depends on one SEC EDGAR page; if that page moves, the figures keep their wording but lose their proof.
 - `src/`: the interactive charts, audio studio and reader telemetry.
 - `server.ts`: local server and the audio API routes. `api/index.ts` exposes the same routes as a Vercel function.
 - `public/research/nvidia-vs-the-field-sources.json`: the source register for section 14, with the time each page was opened in UTC.

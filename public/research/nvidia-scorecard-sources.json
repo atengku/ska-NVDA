@@ -1,0 +1,41 @@
+{
+ "title": "NVIDIA scorecard, Section 15",
+ "publisher": "Seeking Alpha Advisors, Research",
+ "compiled": "2026-12-29 UTC",
+ "note": "Figures are from source 1 unless stated. Cash conversion (122,675 / 183,297 = 66.9%) and the outflow sum (61,166 + 12,316 + 58,100 = 131,582) are derived. Sources 3 and 4 are carried over from Section 14 and were not reopened on 29 Dec 2026.",
+ "depends_on": "SEC EDGAR page for source 1. If it moves, Section 15 keeps its wording but loses its proof.",
+ "sources": [
+  {
+   "n": 1,
+   "label": "NVIDIA Corp, Form 10-Q, quarter ended 25 Oct 2026",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm",
+   "published": "2026-12-09",
+   "type": "Regulatory filing, primary",
+   "retrieved": "2026-12-29 UTC, read in full"
+  },
+  {
+   "n": 2,
+   "label": "SEC EDGAR, NVIDIA Corp filing index, Form NT 10-Q",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=NT+10-Q&dateb=&owner=include&count=40",
+   "published": "index page",
+   "type": "Regulatory index, given in place of the notice",
+   "retrieved": "not reopened 2026-12-29"
+  },
+  {
+   "n": 3,
+   "label": "Fortune, the eleven days that brought Jensen Huang back",
+   "url": "https://fortune.com/2026/11/23/the-11-days-that-brought-jensen-huang-back-to-nvidia/",
+   "published": "2026-11-23",
+   "type": "Press",
+   "retrieved": "see Section 14 register"
+  },
+  {
+   "n": 4,
+   "label": "NVIDIA newsroom, CEO transition",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition",
+   "published": "Nov 2026",
+   "type": "Company release",
+   "retrieved": "see Section 14 register"
+  }
+ ]
+}
